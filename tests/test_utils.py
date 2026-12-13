@@ -320,7 +320,14 @@ class TestAddressInNetwork:
 class TestGuessFilename:
     @pytest.mark.parametrize(
         "value",
-        (1, type("Fake", (object,), {"name": 1})()),
+        (
+            1,
+            type("Fake", (object,), {"name": 1})(),
+            type("Fake", (object,), {"name": "<stdin>"})(),
+            type("Fake", (object,), {"name": b"<stdin>"})(),
+            type("Fake", (object,), {"name": b"<foo"})(),
+            type("Fake", (object,), {"name": b"foo>"})(),
+        ),
     )
     def test_guess_filename_invalid(self, value):
         assert guess_filename(value) is None

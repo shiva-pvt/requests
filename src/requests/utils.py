@@ -283,8 +283,10 @@ def get_netrc_auth(
 def guess_filename(obj: Any) -> str | None:
     """Tries to guess the filename of the given object."""
     name = getattr(obj, "name", None)
-    if name and isinstance(name, (str, bytes)) and name[0] != "<" and name[-1] != ">":
-        return os.path.basename(name)  # type: ignore[return-value]  # urllib3 accepts bytes but types str only
+    if name and isinstance(name, (str, bytes)):
+        open_angle, close_angle = (b"<", b">") if isinstance(name, bytes) else ("<", ">")
+        if name[:1] != open_angle and name[-1:] != close_angle:
+            return os.path.basename(name)  # type: ignore[return-value]  # urllib3 accepts bytes but types str only
 
 
 def extract_zipped_paths(path: str) -> str:
